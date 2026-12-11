@@ -345,6 +345,18 @@ footer small{position:relative;display:block;margin-top:80px;color:var(--faint)}
 </div></footer>
 
 <script>
+// Block right-click and common DevTools shortcuts (deterrent only)
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("keydown", e => {
+  const k = e.key.toLowerCase();
+  if (
+    e.key === "F12" ||
+    (e.ctrlKey && e.shiftKey && ["i", "j", "c"].includes(k)) ||
+    (e.metaKey && e.altKey && ["i", "j", "c"].includes(k)) ||  // Mac
+    (e.ctrlKey && ["u", "s"].includes(k))                       // view source, save
+  ) e.preventDefault();
+});
+  
 (function(){
   var root=document.documentElement,$=function(i){return document.getElementById(i)};
   var still=matchMedia("(prefers-reduced-motion: reduce)").matches;
